@@ -13,7 +13,7 @@ Players type `/shop`, pick a category, and buy or sell with a click. Admins type
 **For players**
 - Category menus with pages: left click to buy, right click to sell, hold shift for a full stack
 - `/sell` opens a menu where you drop in items and get paid when you close it
-- `/sell hand` and `/sell all` for quick selling
+- `/sell hand` and `/sell all` for quick selling, each with its own permission so they can be a VIP perk
 
 **For admins**
 - **In-game editor:** add items from your inventory, set prices in chat, and move things around by clicking
@@ -39,7 +39,7 @@ Players type `/shop`, pick a category, and buy or sell with a click. Admins type
 
 ## Installation
 
-1. Download [`SimpleShop-1.1.0.jar`](SimpleShop-1.1.0.jar?raw=true) and put it in the `plugins` folder, together with Vault and your economy plugin.
+1. Download [`SimpleShop-1.1.1.jar`](SimpleShop-1.1.1.jar?raw=true) and put it in the `plugins` folder, together with Vault and your economy plugin.
 2. Restart the server.
 3. Type `/shop edit` in game to set up your shop.
 
@@ -49,9 +49,9 @@ Players type `/shop`, pick a category, and buy or sell with a click. Admins type
 |---|---|---|
 | `/shop` | Opens the shop | `simpleshop.use` |
 | `/shop <category>` | Opens one category directly | `simpleshop.use` |
-| `/sell` | Opens the sell menu | `simpleshop.sell` |
-| `/sell hand` | Sells the stack in your hand | `simpleshop.sell` |
-| `/sell all` | Sells everything the shop buys | `simpleshop.sell` |
+| `/sell` | Opens the sell menu | `simpleshop.sell.menu` |
+| `/sell hand` | Sells the stack in your hand | `simpleshop.sell.hand` |
+| `/sell all` | Sells everything the shop buys | `simpleshop.sell.all` |
 | `/shop edit` | Opens the editor | `simpleshop.admin` |
 | `/shop reload` | Reloads all files | `simpleshop.admin` |
 
@@ -60,10 +60,15 @@ Players type `/shop`, pick a category, and buy or sell with a click. Admins type
 | Permission | What it allows | Default |
 |---|---|---|
 | `simpleshop.use` | Open the shop and buy | Everyone |
-| `simpleshop.sell` | Sell to the shop | Everyone |
+| `simpleshop.sell` | Sell by right clicking in the shop | Everyone |
+| `simpleshop.sell.menu` | Use the `/sell` menu | Everyone |
+| `simpleshop.sell.hand` | Use `/sell hand` | Operators |
+| `simpleshop.sell.all` | Use `/sell all` | Operators |
 | `simpleshop.admin` | Edit the shop and reload | Operators |
 | `simpleshop.admin.commands` | Add console commands to items in the editor | Operators |
 | `simpleshop.rank.<name>` | Prices of that rank from `config.yml` | Nobody |
+
+`/sell hand` and `/sell all` are off for normal players, so you can offer them as a perk for a rank.
 
 Commands on items run as the console, so only give `simpleshop.admin.commands` to people you trust with it.
 
